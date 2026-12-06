@@ -15,6 +15,11 @@ import {
   LaunchAmbientDust,
 } from "@/components/LaunchCelebration";
 import { DiyaIcon, useIsDiwaliSeason } from "@/components/DiwaliCelebration";
+import {
+  ChristmasHeroAura,
+  ChristmasStarIcon,
+  useIsChristmasSeason,
+} from "@/components/ChristmasCelebration";
 
 export const Route = createFileRoute("/")({
   loader: async () => {
@@ -101,6 +106,7 @@ function Hero({ products }: { products: DbProductSummary[] }) {
   const [idx, setIdx] = useState(0);
   const isLaunchDay = useIsLaunchDay();
   const isDiwali = useIsDiwaliSeason();
+  const isChristmas = useIsChristmasSeason();
 
   useEffect(() => {
     if (slides.length <= 1) return;
@@ -154,11 +160,17 @@ function Hero({ products }: { products: DbProductSummary[] }) {
       id="top"
       className="relative mx-auto grid max-w-7xl grid-cols-1 items-center gap-12 px-6 pb-20 pt-12 md:px-10 lg:grid-cols-12 overflow-hidden"
     >
-      {/* Ambient Starlight Golden Aura (Launch Day Only) */}
+      {/* Ambient Starlight Golden Aura (Seasonal / Launch Only) */}
+      <ChristmasHeroAura />
       <LaunchAmbientDust />
 
       <div className="order-2 lg:order-1 lg:col-span-5 relative z-10">
-        {isDiwali ? (
+        {isChristmas ? (
+          <div className="mb-4 inline-flex items-center gap-2 bg-[#1B3022]/10 border border-[#C59B63]/45 px-3.5 py-1.5 rounded-full text-[10px] font-semibold uppercase tracking-[0.28em] text-[#1B3022] shadow-sm">
+            <ChristmasStarIcon className="w-3.5 h-3.5" />
+            <span>Yuletide Edition • Heirloom Gifting</span>
+          </div>
+        ) : isDiwali ? (
           <div className="mb-4 inline-flex items-center gap-2 bg-[#F59E0B]/15 border border-[#F59E0B]/40 px-3.5 py-1.5 rounded-full text-[10px] font-semibold uppercase tracking-[0.28em] text-[#92400E] shadow-sm">
             <DiyaIcon className="w-3.5 h-3.5" />
             <span>Shubh Deepavali • Pure Neem Rituals</span>
@@ -216,8 +228,8 @@ function Hero({ products }: { products: DbProductSummary[] }) {
       <div className="order-1 lg:order-2 lg:col-span-7 relative z-10">
         <div
           className={`relative aspect-[4/5] w-full overflow-hidden shadow-xl bg-brand-sage-soft/20 transition-all ${
-            isLaunchDay
-              ? "border border-[#C59B63]/60 ring-1 ring-[#C59B63]/30 shadow-[0_0_50px_rgba(197,155,99,0.18)]"
+            isChristmas || isLaunchDay
+              ? "border border-[#C59B63]/55 ring-1 ring-[#C59B63]/25 shadow-[0_0_50px_rgba(197,155,99,0.18)]"
               : "border border-brand-primary/10"
           }`}
         >
@@ -250,9 +262,19 @@ function Hero({ products }: { products: DbProductSummary[] }) {
 }
 
 function Marquee() {
+  const isChristmas = useIsChristmasSeason();
   const isDiwali = useIsDiwaliSeason();
   const isLaunchDay = useIsLaunchDay();
-  const items = isDiwali
+  const items = isChristmas
+    ? [
+        "Yuletide Edition • Until Dec 25",
+        "Complimentary Keepsake Gift Wrap",
+        "100% Solid Mature Neem",
+        "Hand-Sculpted in Kerala",
+        "Artisanal Heirloom Gifting",
+        "Lifetime Form Guarantee",
+      ]
+    : isDiwali
     ? [
         "🪔 Shubh Deepavali",
         "Festival of Light & Pure Wellness",

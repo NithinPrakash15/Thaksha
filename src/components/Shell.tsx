@@ -21,10 +21,21 @@ import {
   DiyaIcon,
   useIsDiwaliSeason,
 } from "./DiwaliCelebration";
+import {
+  ChristmasTopBanner,
+  ChristmasGarlandAccent,
+  ChristmasSnowfallCanvas,
+  ChristmasClickSparkles,
+  HangingChristmasOrnaments,
+  ChristmasGiftingBadge,
+  ChristmasStarIcon,
+  useIsChristmasSeason,
+} from "./ChristmasCelebration";
 
 export function Shell({ children }: { children: React.ReactNode }) {
   const isLaunchDay = useIsLaunchDay();
   const isDiwali = useIsDiwaliSeason();
+  const isChristmas = useIsChristmasSeason();
   const [count, setCount] = useState(0);
   const [showIntro, setShowIntro] = useState(false);
   const [user, setUser] = useState<SafeUser | null>(null);
@@ -113,14 +124,32 @@ export function Shell({ children }: { children: React.ReactNode }) {
       <Toaster richColors position="top-right" />
 
       {/* Ambient particles and click sparkles */}
-      {isDiwali ? <DiwaliSparklerCanvas /> : <LaunchConfetti />}
-      {isDiwali ? <DiwaliClickSparkler /> : <LaunchClickSparkles />}
+      {isChristmas ? (
+        <>
+          <ChristmasSnowfallCanvas />
+          <ChristmasClickSparkles />
+          <HangingChristmasOrnaments />
+        </>
+      ) : isDiwali ? (
+        <>
+          <DiwaliSparklerCanvas />
+          <DiwaliClickSparkler />
+          <HangingDiwaliLamps />
+        </>
+      ) : (
+        <>
+          <LaunchConfetti />
+          <LaunchClickSparkles />
+        </>
+      )}
 
-      {/* Hanging Swaying Traditional Deepavali Brass Lamps */}
-      {isDiwali && <HangingDiwaliLamps />}
-
-      {/* Top Announcement Bar (Diwali, Launch celebration, or standard) */}
-      {isDiwali ? (
+      {/* Top Announcement Bar (Christmas, Diwali, Launch celebration, or standard) */}
+      {isChristmas ? (
+        <>
+          <ChristmasTopBanner />
+          <ChristmasGarlandAccent />
+        </>
+      ) : isDiwali ? (
         <>
           <DiwaliTopBanner />
           <DiwaliToranAccent />
@@ -160,7 +189,12 @@ export function Shell({ children }: { children: React.ReactNode }) {
             <img src="/thaksha-logo.png" alt="Thaksha" className="h-10 w-10 object-contain" />
             <span className="font-serif text-2xl font-semibold uppercase tracking-wider">Thaksha</span>
           </Link>
-          {isDiwali ? (
+          {isChristmas ? (
+            <span className="hidden sm:inline-flex items-center gap-1.5 bg-gradient-to-r from-[#132018]/10 via-[#C59B63]/20 to-[#132018]/10 border border-[#C59B63]/45 text-[#1B3022] text-[9px] font-serif uppercase tracking-[0.22em] px-2.5 py-1 rounded-full font-bold shadow-sm">
+              <ChristmasStarIcon className="w-3.5 h-3.5" />
+              <span>Yuletide Edition</span>
+            </span>
+          ) : isDiwali ? (
             <span className="hidden sm:inline-flex items-center gap-1.5 bg-gradient-to-r from-[#B45309]/15 via-[#F59E0B]/25 to-[#B45309]/15 border border-[#F59E0B]/40 text-[#92400E] text-[9px] font-serif uppercase tracking-[0.22em] px-2.5 py-1 rounded-full font-bold shadow-sm">
               <DiyaIcon className="w-3.5 h-3.5" />
               <span>Shubh Deepavali</span>
@@ -326,8 +360,8 @@ export function Shell({ children }: { children: React.ReactNode }) {
         </div>
       </footer>
 
-      {/* Launch Welcome Pill */}
-      {!isDiwali && <LaunchFloatingBadge />}
+      {/* Seasonal / Launch Floating Concierge Pill */}
+      {isChristmas ? <ChristmasGiftingBadge /> : !isDiwali && <LaunchFloatingBadge />}
     </div>
   );
 }
