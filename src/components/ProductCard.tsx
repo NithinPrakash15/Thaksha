@@ -77,14 +77,20 @@ export function ProductCard({ product }: { product: CardProduct }) {
   };
 
   return (
-    <article className="group flex flex-col justify-between">
+    <article
+      className={
+        isChristmas
+          ? "group flex flex-col justify-between bg-[#FAF7F0] border border-[#123B2E]/10 p-4 sm:p-5 transition-all duration-300 hover:border-[#D6B779]/85 hover:shadow-md"
+          : "group flex flex-col justify-between"
+      }
+    >
       <div>
         <Link to="/product/$slug" params={{ slug: product.slug }}>
           <div
-            className={`relative mb-5 aspect-[4/5] overflow-hidden transition-colors duration-300 ${
+            className={`relative mb-4 overflow-hidden transition-colors duration-300 ${
               isChristmas
-                ? "bg-[#EFEAE0]/70 border border-[#123B2E]/10 group-hover:border-[#D6B779]/80 shadow-sm"
-                : "bg-brand-sage-soft/30"
+                ? "aspect-square bg-[#F3EDE0] border border-[#123B2E]/8"
+                : "mb-5 aspect-[4/5] bg-brand-sage-soft/30"
             }`}
           >
             {/* Soft blurred backdrop fills empty space without cropping the real image */}
@@ -93,7 +99,7 @@ export function ProductCard({ product }: { product: CardProduct }) {
               alt=""
               aria-hidden="true"
               loading="lazy"
-              className="absolute inset-0 h-full w-full object-cover scale-110 blur-2xl opacity-40 pointer-events-none"
+              className="absolute inset-0 h-full w-full object-cover scale-110 blur-2xl opacity-35 pointer-events-none"
             />
             <img
               src={product.image}

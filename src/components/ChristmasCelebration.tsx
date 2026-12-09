@@ -249,7 +249,7 @@ export function ChristmasGarlandDivider({ label }: { label?: string }) {
 
   return (
     <div
-      className="mx-auto max-w-7xl px-6 md:px-10 py-6 flex items-center justify-center gap-4"
+      className="mx-auto max-w-7xl px-6 md:px-10 pt-6 pb-1 flex items-center justify-center gap-4"
       aria-hidden="true"
     >
       <div className="h-px flex-1 bg-gradient-to-r from-transparent via-[#D6B779]/40 to-[#D6B779]/60" />
@@ -291,7 +291,7 @@ export function ChristmasHero() {
   return (
     <section
       id="top"
-      className="relative bg-[#123B2E] text-[#F8F5EF] overflow-hidden border-b border-[#D6B779]/30 lg:min-h-[600px] xl:min-h-[640px] lg:flex lg:items-center"
+      className="relative bg-[#123B2E] text-[#F8F5EF] overflow-hidden border-b border-[#D6B779]/30 lg:min-h-[520px] xl:min-h-[560px] lg:flex lg:items-center"
     >
       {/* Subtle architectural champagne-gold inset border on desktop */}
       <div
@@ -314,14 +314,14 @@ export function ChristmasHero() {
         <img
           src={christmasHeroImg}
           alt="Thaksha Christmas tree lit with warm golden lights beside a handcrafted neem wood comb and ivory linen gift wrap"
-          className="h-full w-full object-cover object-[78%_center]"
+          className="h-full w-full object-cover object-[68%_center]"
         />
-        <div className="absolute inset-0 bg-gradient-to-r from-[#123B2E] via-[#123B2E]/88 via-45% to-transparent" />
-        <div className="absolute inset-0 bg-gradient-to-t from-[#123B2E]/65 via-transparent to-[#123B2E]/30" />
+        <div className="absolute inset-0 bg-gradient-to-r from-[#123B2E]/95 via-[#123B2E]/58 via-38% to-transparent" />
+        <div className="absolute inset-0 bg-gradient-to-t from-[#123B2E]/55 via-transparent to-[#123B2E]/25" />
       </div>
 
       {/* Foreground Editorial Content */}
-      <div className="relative z-10 mx-auto w-full max-w-7xl px-6 pb-14 pt-3 sm:pb-16 lg:py-24 md:px-10">
+      <div className="relative z-10 mx-auto w-full max-w-7xl px-6 pb-12 pt-3 sm:pb-14 lg:py-20 md:px-10">
         <div className="max-w-xl animate-christmas-fade">
           <div className="mb-5 inline-flex items-center gap-2.5 border border-[#D6B779]/35 bg-[#123B2E]/70 px-3.5 py-1.5 backdrop-blur-sm">
             <ChristmasNorthStar className="w-3 h-3 text-[#D6B779]" />
@@ -395,8 +395,11 @@ export function ChristmasCollections({ products }: { products: DbProductSummary[
       return specials.length > 0 ? specials : products;
     }
     if (activeTab === "bestsellers") {
-      const inStock = products.filter((p) => p.stock > 0);
-      return inStock.length > 0 ? inStock : products;
+      return [...products].sort((a, b) => {
+        const stockDiff = (b.stock > 0 ? 1 : 0) - (a.stock > 0 ? 1 : 0);
+        if (stockDiff !== 0) return stockDiff;
+        return b.stock - a.stock;
+      });
     }
     return products;
   }, [activeTab, products]);
@@ -406,18 +409,18 @@ export function ChristmasCollections({ products }: { products: DbProductSummary[
   return (
     <section
       id="christmas-collections"
-      className="mx-auto max-w-7xl px-6 py-16 md:px-10 md:py-24 scroll-mt-20"
+      className="mx-auto max-w-7xl px-6 pt-3 pb-10 md:px-10 md:pt-5 md:pb-12 scroll-mt-20"
     >
-      <header className="mb-10 flex flex-col lg:flex-row lg:items-end justify-between gap-6">
+      <header className="mb-6 flex flex-col lg:flex-row lg:items-end justify-between gap-4">
         <div>
-          <span className="mb-3 inline-flex items-center gap-2 text-[11px] uppercase tracking-[0.28em] text-[#702D36] font-semibold">
+          <span className="mb-2 inline-flex items-center gap-2 text-[11px] uppercase tracking-[0.28em] text-[#702D36] font-semibold">
             <ChristmasNorthStar className="w-2.5 h-2.5 text-[#D6B779]" />
             <span>Holiday Curation</span>
           </span>
-          <h2 className="max-w-3xl font-serif text-4xl md:text-5xl leading-tight text-[#123B2E]">
+          <h2 className="max-w-3xl font-serif text-3xl sm:text-4xl md:text-5xl leading-tight text-[#123B2E]">
             Gifts shaped by nature, <span className="italic font-normal">carved</span> to endure.
           </h2>
-          <p className="mt-3 text-sm text-[#123B2E]/70 max-w-xl">{currentTabMeta.subtitle}</p>
+          <p className="mt-2 text-sm text-[#123B2E]/70 max-w-xl">{currentTabMeta.subtitle}</p>
         </div>
 
         <Link
@@ -432,7 +435,7 @@ export function ChristmasCollections({ products }: { products: DbProductSummary[
       <div
         role="tablist"
         aria-label="Christmas Gift Collections"
-        className="mb-12 flex flex-wrap gap-2.5 border-y border-[#123B2E]/10 py-4"
+        className="mb-8 flex flex-wrap gap-2.5 border-y border-[#123B2E]/10 py-3.5"
       >
         {tabs.map((tab) => {
           const isActive = tab.id === activeTab;
@@ -442,7 +445,7 @@ export function ChristmasCollections({ products }: { products: DbProductSummary[
               role="tab"
               aria-selected={isActive}
               onClick={() => setActiveTab(tab.id)}
-              className={`px-5 py-2.5 text-[11px] uppercase tracking-[0.2em] transition-all duration-200 border ${
+              className={`px-5 py-2 text-[11px] uppercase tracking-[0.2em] transition-all duration-200 border ${
                 isActive
                   ? "bg-[#123B2E] text-[#F8F5EF] border-[#123B2E] shadow-sm"
                   : "bg-transparent text-[#123B2E]/75 border-[#123B2E]/15 hover:border-[#D6B779] hover:text-[#123B2E]"
@@ -455,7 +458,7 @@ export function ChristmasCollections({ products }: { products: DbProductSummary[
       </div>
 
       <div
-        className={`grid gap-x-8 gap-y-14 ${
+        className={`grid gap-6 lg:gap-8 ${
           visibleProducts.length === 1
             ? "grid-cols-1 max-w-md"
             : visibleProducts.length === 2
@@ -479,8 +482,8 @@ export function ChristmasPromotionalBanner() {
   if (!isChristmas) return null;
 
   return (
-    <section className="mx-auto max-w-7xl px-6 pb-16 md:px-10">
-      <div className="relative overflow-hidden bg-[#123B2E] text-[#F8F5EF] border border-[#D6B779]/40 p-8 sm:p-12 md:p-16 shadow-xl">
+    <section className="mx-auto max-w-7xl px-6 pb-10 md:px-10 md:pb-12">
+      <div className="relative overflow-hidden bg-[#123B2E] text-[#F8F5EF] border border-[#D6B779]/40 p-7 sm:p-10 md:p-12 shadow-xl">
         {/* Subtle inset hairline & corner botanical detail */}
         <div
           className="absolute inset-3 border border-[#D6B779]/20 pointer-events-none"
@@ -547,6 +550,51 @@ export function ChristmasCardFlourishes() {
 }
 
 /**
+ * Balanced Two-Column Editorial Story + Patron Quote Spread for Christmas Season
+ * Replaces stacked narrow single-column blocks to eliminate empty vertical/side voids.
+ */
+export function ChristmasEditorialBand() {
+  return (
+    <section
+      id="craft"
+      className="bg-[#EFE9DC]/75 border-y border-[#D6B779]/35 px-6 py-12 md:px-10 md:py-14"
+    >
+      <div className="mx-auto max-w-7xl grid gap-8 lg:grid-cols-12 items-stretch">
+        <div className="lg:col-span-6 flex flex-col justify-center bg-[#FAF7F0] border border-[#123B2E]/10 p-7 sm:p-9">
+          <span className="inline-flex items-center gap-2 text-[10px] font-semibold uppercase tracking-[0.28em] text-[#702D36]">
+            <ChristmasNorthStar className="w-2.5 h-2.5 text-[#D6B779]" />
+            <span>The Craft of Neem</span>
+          </span>
+          <h2 className="mt-3 font-serif text-3xl sm:text-4xl text-[#123B2E] leading-tight">
+            Rooted in ancient botanicals. Shaped for modern rituals.
+          </h2>
+          <p className="mt-4 text-sm sm:text-base text-[#123B2E]/75 leading-relaxed">
+            Unlike brittle injection-molded plastics that create static friction and tear hair
+            cuticles, seasoned neem wood is naturally antimicrobial, low-friction, and smooth. With
+            every stroke, our combs massage the scalp and distribute vital sebum oils from root to
+            tip.
+          </p>
+        </div>
+
+        <div className="lg:col-span-6 relative flex flex-col justify-center bg-[#123B2E] text-[#F8F5EF] border border-[#D6B779]/40 p-7 sm:p-9 shadow-md">
+          <ChristmasCardFlourishes />
+          <span className="text-[10px] uppercase tracking-[0.28em] text-[#D6B779] mb-3 relative z-10">
+            Patron Reflections
+          </span>
+          <p className="font-serif text-2xl sm:text-3xl italic leading-relaxed text-[#F8F5EF] relative z-10">
+            &quot;The Origin comb completely changed my evening hair routine. The weight in the hand
+            feels grounding, and there is zero static even in dry weather.&quot;
+          </p>
+          <p className="mt-5 text-xs uppercase tracking-[0.25em] text-[#D6B779] font-medium relative z-10">
+            Priya Nambiar • Verified Patron
+          </p>
+        </div>
+      </div>
+    </section>
+  );
+}
+
+/**
  * Cohesive Festive Footer Crest & Motion Control Toggle
  */
 export function ChristmasFooterTop() {
@@ -554,7 +602,7 @@ export function ChristmasFooterTop() {
   if (!isChristmas) return null;
 
   return (
-    <div className="mx-auto max-w-7xl mb-10 flex items-center justify-center gap-4">
+    <div className="mx-auto max-w-7xl mb-6 flex items-center justify-center gap-4">
       <div className="h-px flex-1 bg-gradient-to-r from-transparent to-[#D6B779]/40" />
       <div className="inline-flex items-center gap-2.5 text-[10px] uppercase tracking-[0.28em] text-[#D6B779]">
         <ChristmasNorthStar className="w-2.5 h-2.5" />

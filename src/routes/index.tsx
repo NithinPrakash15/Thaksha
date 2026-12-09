@@ -20,7 +20,7 @@ import {
   ChristmasGarlandDivider,
   ChristmasCollections,
   ChristmasPromotionalBanner,
-  ChristmasCardFlourishes,
+  ChristmasEditorialBand,
 } from "@/components/ChristmasCelebration";
 import { useIsChristmasSeason } from "@/lib/christmas-theme";
 
@@ -84,12 +84,15 @@ function Index() {
               <ChristmasGarlandDivider label="Curated Christmas Editions" />
               <ChristmasCollections products={products} />
               <ChristmasPromotionalBanner />
+              <ChristmasEditorialBand />
             </>
           ) : (
-            <ProductList products={products} />
+            <>
+              <ProductList products={products} />
+              <Story />
+              <Testimonial />
+            </>
           )}
-          <Story />
-          <Testimonial />
           <Newsletter />
         </main>
       </div>
@@ -322,6 +325,7 @@ function Marquee() {
 }
 
 function TrustIndicators() {
+  const isChristmas = useIsChristmasSeason();
   const points = [
     { title: "Pan-India Express Dispatch", desc: "Shipped within 24 hours via premium air courier partners.", icon: Truck },
     { title: "Lifetime Form Guarantee", desc: "Seasoned solid wood carved to endure without warping.", icon: ShieldCheck },
@@ -330,22 +334,30 @@ function TrustIndicators() {
   ];
 
   return (
-    <section className="mx-auto max-w-7xl px-6 py-12 md:px-10 border-b border-brand-primary/10">
-      <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-8">
-        {points.map((p, i) => {
-          const Icon = p.icon;
-          return (
-            <div key={i} className="flex gap-4 items-start">
-              <div className="p-3 bg-brand-primary/5 rounded border border-brand-primary/10 text-brand-oak flex-shrink-0">
-                <Icon size={20} />
+    <section
+      className={
+        isChristmas
+          ? "bg-[#EFE9DC]/55 border-b border-[#D6B779]/30"
+          : "border-b border-brand-primary/10"
+      }
+    >
+      <div className={`mx-auto max-w-7xl px-6 md:px-10 ${isChristmas ? "py-8 md:py-9" : "py-12"}`}>
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6 lg:gap-8">
+          {points.map((p, i) => {
+            const Icon = p.icon;
+            return (
+              <div key={i} className="flex gap-4 items-start">
+                <div className="p-3 bg-brand-primary/5 rounded border border-brand-primary/10 text-brand-oak flex-shrink-0">
+                  <Icon size={20} />
+                </div>
+                <div>
+                  <h4 className="font-serif text-lg text-brand-primary">{p.title}</h4>
+                  <p className="mt-1 text-xs text-brand-primary/65 leading-relaxed">{p.desc}</p>
+                </div>
               </div>
-              <div>
-                <h4 className="font-serif text-lg text-brand-primary">{p.title}</h4>
-                <p className="mt-1 text-xs text-brand-primary/65 leading-relaxed">{p.desc}</p>
-              </div>
-            </div>
-          );
-        })}
+            );
+          })}
+        </div>
       </div>
     </section>
   );
@@ -399,19 +411,13 @@ function Story() {
 }
 
 function Testimonial() {
-  const isChristmas = useIsChristmasSeason();
   return (
     <section className="mx-auto max-w-7xl px-6 py-20 md:px-10">
-      <div
-        className={`relative p-10 md:p-16 bg-brand-cream/40 text-center max-w-3xl mx-auto ${
-          isChristmas ? "border border-[#D6B779]/55 shadow-sm" : "border border-brand-primary/10"
-        }`}
-      >
-        <ChristmasCardFlourishes />
-        <p className="font-serif text-2xl md:text-3xl text-brand-primary italic leading-relaxed relative z-10">
+      <div className="border border-brand-primary/10 p-10 md:p-16 bg-brand-cream/40 text-center max-w-3xl mx-auto">
+        <p className="font-serif text-2xl md:text-3xl text-brand-primary italic leading-relaxed">
           "The Origin comb completely changed my evening hair routine. The weight in the hand feels grounding, and there is zero static even in dry weather."
         </p>
-        <p className="mt-6 text-xs uppercase tracking-[0.25em] text-brand-sage font-medium relative z-10">
+        <p className="mt-6 text-xs uppercase tracking-[0.25em] text-brand-sage font-medium">
           Priya Nambiar • Verified Patron
         </p>
       </div>
@@ -420,6 +426,7 @@ function Testimonial() {
 }
 
 function Newsletter() {
+  const isChristmas = useIsChristmasSeason();
   const [email, setEmail] = useState("");
   const [subscribed, setSubscribed] = useState(false);
 
@@ -432,7 +439,11 @@ function Newsletter() {
   };
 
   return (
-    <section className="border-t border-brand-primary/10 px-6 py-20 md:px-10 text-center">
+    <section
+      className={`border-t px-6 md:px-10 text-center ${
+        isChristmas ? "border-[#D6B779]/30 py-12 md:py-14" : "border-brand-primary/10 py-20"
+      }`}
+    >
       <div className="mx-auto max-w-xl space-y-4">
         <span className="text-[11px] uppercase tracking-[0.3em] text-brand-sage font-medium">
           Ritual Circle
