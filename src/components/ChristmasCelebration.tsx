@@ -1,10 +1,10 @@
 import { useEffect, useId, useMemo, useRef, useState } from "react";
 import { Link } from "@tanstack/react-router";
-import { ArrowRight, Sparkles } from "lucide-react";
+import { ArrowRight } from "lucide-react";
 import christmasHeroImg from "@/assets/christmas-hero.jpg";
 import { ProductCard } from "@/components/ProductCard";
 import type { DbProductSummary } from "@/lib/server-products";
-import { useChristmasMotion, useIsChristmasSeason } from "@/lib/christmas-theme";
+import { useIsChristmasSeason } from "@/lib/christmas-theme";
 
 /**
  * Refined 4-Point Champagne Gold Editorial Star
@@ -56,10 +56,10 @@ export function ChristmasTopBanner() {
 export function ChristmasSnowfallCanvas() {
   const canvasRef = useRef<HTMLCanvasElement | null>(null);
   const isChristmas = useIsChristmasSeason();
-  const { motionEnabled } = useChristmasMotion();
 
   useEffect(() => {
-    if (!isChristmas || !motionEnabled) return;
+    if (!isChristmas) return;
+    if (window.matchMedia?.("(prefers-reduced-motion: reduce)").matches) return;
 
     const canvas = canvasRef.current;
     if (!canvas) return;
@@ -138,9 +138,9 @@ export function ChristmasSnowfallCanvas() {
       window.cancelAnimationFrame(animId);
       window.removeEventListener("resize", onResize);
     };
-  }, [isChristmas, motionEnabled]);
+  }, [isChristmas]);
 
-  if (!isChristmas || !motionEnabled) return null;
+  if (!isChristmas) return null;
 
   return (
     <canvas
@@ -595,7 +595,7 @@ export function ChristmasEditorialBand() {
 }
 
 /**
- * Cohesive Festive Footer Crest & Motion Control Toggle
+ * Cohesive Festive Footer Crest
  */
 export function ChristmasFooterTop() {
   const isChristmas = useIsChristmasSeason();
@@ -613,23 +613,5 @@ export function ChristmasFooterTop() {
       </div>
       <div className="h-px flex-1 bg-gradient-to-l from-transparent to-[#D6B779]/40" />
     </div>
-  );
-}
-
-export function ChristmasMotionToggle() {
-  const isChristmas = useIsChristmasSeason();
-  const { motionEnabled, toggleMotion } = useChristmasMotion();
-  if (!isChristmas) return null;
-
-  return (
-    <button
-      type="button"
-      onClick={toggleMotion}
-      className="inline-flex items-center gap-1.5 border border-[#D6B779]/30 px-2.5 py-1 text-[10px] uppercase tracking-[0.18em] text-[#D6B779]/90 hover:border-[#D6B779] hover:text-[#F8F5EF] transition-colors"
-      aria-pressed={!motionEnabled}
-    >
-      <Sparkles size={11} />
-      <span>Snowfall: {motionEnabled ? "On" : "Off"}</span>
-    </button>
   );
 }

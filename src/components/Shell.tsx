@@ -25,15 +25,13 @@ import {
   ChristmasTopBanner,
   ChristmasSnowfallCanvas,
   ChristmasFooterTop,
-  ChristmasMotionToggle,
 } from "./ChristmasCelebration";
-import { useChristmasMotion, useIsChristmasSeason } from "@/lib/christmas-theme";
+import { useIsChristmasSeason } from "@/lib/christmas-theme";
 
 export function Shell({ children }: { children: React.ReactNode }) {
   const isLaunchDay = useIsLaunchDay();
   const isDiwali = useIsDiwaliSeason();
   const isChristmas = useIsChristmasSeason();
-  const { motionEnabled } = useChristmasMotion();
   const [count, setCount] = useState(0);
   const [showIntro, setShowIntro] = useState(false);
   const [user, setUser] = useState<SafeUser | null>(null);
@@ -121,7 +119,7 @@ export function Shell({ children }: { children: React.ReactNode }) {
   return (
     <div
       className={`min-h-screen bg-brand-cream text-brand-ink font-sans flex flex-col ${
-        isChristmas ? `thaksha-christmas${motionEnabled ? "" : " thaksha-christmas-reduced-motion"}` : ""
+        isChristmas ? "thaksha-christmas" : ""
       }`}
     >
       <Toaster richColors position="top-right" />
@@ -358,11 +356,6 @@ export function Shell({ children }: { children: React.ReactNode }) {
             <p className="mt-4 max-w-sm text-sm leading-relaxed text-brand-cream/65">
               Artisanal grooming tools hand-carved from seasoned neem wood and cured with cold-pressed botanical oils.
             </p>
-            {isChristmas && (
-              <div className="mt-5">
-                <ChristmasMotionToggle />
-              </div>
-            )}
           </div>
           <div className="space-y-3 text-sm text-brand-cream/75">
             <p className={`text-[10px] uppercase tracking-[0.25em] ${isChristmas ? "text-[#D6B779]" : "text-brand-sage"}`}>

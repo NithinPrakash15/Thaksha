@@ -8,9 +8,6 @@ import { useEffect, useState } from "react";
 export const CHRISTMAS_START_TIMESTAMP = new Date("2026-12-01T00:00:00+05:30").getTime();
 export const CHRISTMAS_END_TIMESTAMP = new Date("2026-12-26T00:00:00+05:30").getTime();
 
-const MOTION_STORAGE_KEY = "thaksha_christmas_reduce_motion";
-const MOTION_EVENT = "thaksha:christmas-motion";
-
 /**
  * Pure date-based check so both server/client rendering and automated tests
  * behave deterministically for Asia/Kolkata (IST) timestamps.
@@ -47,58 +44,4 @@ export function useIsChristmasSeason(): boolean {
   }, []);
 
   return isChristmas;
-}
-
-/**
- * Allows visitors to disable seasonal motion effects (snowfall & subtle transitions),
- * while automatically respecting OS-level `prefers-reduced-motion: reduce`.
- */
-export function useChristmasMotion(): {
-  motionEnabled: boolean;
-  toggleMotion: () => void;
-} {
-  const [userDisabled, setUserDisabled] = useState<boolean>(false);
-  const [osReduced, setOsReduced] = useState<boolean>(false);
-
-  useEffect(() => {
-    const readPref = () => {
-      try {
-        setUserDisabled(window.localStorage.getItem(MOTION_STORAGE_KEY) === "true");
-      } catch {
-        setUserDisabled(false);
-      }
-    };
-    readPref();
-
-    const mediaQuery = window.matchMedia?.("(prefers-reduced-motion: reduce)");
-    if (mediaQuery) {
-      setOsReduced(mediaQuery.matches);
-      const onMediaChange = (e: MediaQueryListEvent) => setOsReduced(e.matches);
-      mediaQuery.addEventListener("change", onMediaChange);
-      window.addEventListener(MOTION_EVENT, readPref);
-      return () => {
-        mediaQuery.removeEventListener("change", onMediaChange);
-        window.removeEventListener(MOTION_EVENT, readPref);
-      };
-    }
-
-    window.addEventListener(MOTION_EVENT, readPref);
-    return () => window.removeEventListener(MOTION_EVENT, readPref);
-  }, []);
-
-  const toggleMotion = () => {
-    const nextDisabled = !userDisabled;
-    setUserDisabled(nextDisabled);
-    try {
-      window.localStorage.setItem(MOTION_STORAGE_KEY, String(nextDisabled));
-    } catch {
-      // Ignore storage quota or private-mode access errors
-    }
-    window.dispatchEvent(new Event(MOTION_EVENT));
-  };
-
-  return {
-    motionEnabled: !userDisabled && !osReduced,
-    toggleMotion,
-  };
 }
