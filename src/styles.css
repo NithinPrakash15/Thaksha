@@ -95,6 +95,9 @@
 }
 
 @layer base {
+  html {
+    scroll-behavior: smooth;
+  }
   * {
     border-color: var(--color-border);
   }
@@ -216,5 +219,49 @@
 .animate-hanging-lamp-right {
   animation: hanging-lamp-sway-right 6.2s ease-in-out infinite;
   transform-origin: top center;
+}
+
+/* ==========================================================================
+   Reversible Christmas 2026 Seasonal Theme Layer (Dec 1 – Dec 25, 2026 IST)
+   Applied exclusively via .thaksha-christmas; original :root stays untouched.
+   ========================================================================== */
+.thaksha-christmas {
+  --brand-primary: #123b2e; /* Deep forest green */
+  --brand-sage: #b08f53; /* Muted champagne antique gold */
+  --brand-sage-soft: #ebe5d8; /* Soft warm ivory-stone tint */
+  --brand-oak: #702d36; /* Luxury burgundy accent */
+  --brand-cream: #f8f5ef; /* Warm ivory */
+  --brand-ink: #0f241c; /* Deep forest ink */
+  --xmas-gold: #d6b779; /* Champagne gold highlight */
+  background-color: var(--brand-cream);
+  color: var(--brand-ink);
+}
+
+@keyframes christmas-fade-in {
+  from {
+    opacity: 0;
+    transform: translateY(14px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.animate-christmas-fade {
+  animation: christmas-fade-in 0.85s cubic-bezier(0.22, 0.61, 0.36, 1) both;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  .animate-christmas-fade {
+    animation: none;
+  }
+}
+
+.thaksha-christmas-reduced-motion .animate-christmas-fade {
+  animation: none;
 }
 

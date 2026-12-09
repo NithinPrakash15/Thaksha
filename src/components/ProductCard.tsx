@@ -3,6 +3,7 @@ import { Heart, ShoppingBag } from "lucide-react";
 import { addToCart, toggleWishlist, getWishlist } from "@/lib/store";
 import { toast } from "sonner";
 import { useEffect, useState } from "react";
+import { useIsChristmasSeason } from "@/lib/christmas-theme";
 
 export type CardProduct = {
   slug: string;
@@ -26,6 +27,7 @@ export const formatPrice = (value: number) =>
 
 export function ProductCard({ product }: { product: CardProduct }) {
   const [inWishlist, setInWishlist] = useState(false);
+  const isChristmas = useIsChristmasSeason();
 
   useEffect(() => {
     const syncWishlist = () => setInWishlist(getWishlist().includes(product.slug));
@@ -78,7 +80,13 @@ export function ProductCard({ product }: { product: CardProduct }) {
     <article className="group flex flex-col justify-between">
       <div>
         <Link to="/product/$slug" params={{ slug: product.slug }}>
-          <div className="relative mb-5 aspect-[4/5] overflow-hidden bg-brand-sage-soft/30">
+          <div
+            className={`relative mb-5 aspect-[4/5] overflow-hidden transition-colors duration-300 ${
+              isChristmas
+                ? "bg-[#EFEAE0]/70 border border-[#123B2E]/10 group-hover:border-[#D6B779]/80 shadow-sm"
+                : "bg-brand-sage-soft/30"
+            }`}
+          >
             {/* Soft blurred backdrop fills empty space without cropping the real image */}
             <img
               src={product.image}
@@ -96,15 +104,29 @@ export function ProductCard({ product }: { product: CardProduct }) {
 
             <div className="absolute left-4 top-4 flex flex-col gap-1.5">
               {isOutOfStock ? (
-                <span className="bg-red-800 text-brand-cream px-3 py-1 text-[10px] uppercase tracking-[0.22em]">
+                <span
+                  className={`px-3 py-1 text-[10px] uppercase tracking-[0.22em] ${
+                    isChristmas ? "bg-[#702D36] text-[#F8F5EF]" : "bg-red-800 text-brand-cream"
+                  }`}
+                >
                   Out of Stock
                 </span>
               ) : isLowStock ? (
-                <span className="bg-amber-700 text-brand-cream px-3 py-1 text-[10px] uppercase tracking-[0.22em]">
+                <span
+                  className={`px-3 py-1 text-[10px] uppercase tracking-[0.22em] ${
+                    isChristmas ? "bg-[#702D36] text-[#F8F5EF]" : "bg-amber-700 text-brand-cream"
+                  }`}
+                >
                   Only {product.stock} Left
                 </span>
               ) : (
-                <span className="bg-brand-cream/95 text-brand-primary px-3 py-1 text-[10px] uppercase tracking-[0.22em] shadow-sm">
+                <span
+                  className={`px-3 py-1 text-[10px] uppercase tracking-[0.22em] shadow-sm ${
+                    isChristmas
+                      ? "bg-[#F8F5EF]/95 text-[#123B2E] border border-[#D6B779]/40"
+                      : "bg-brand-cream/95 text-brand-primary"
+                  }`}
+                >
                   Available
                 </span>
               )}
@@ -152,7 +174,11 @@ export function ProductCard({ product }: { product: CardProduct }) {
         <button
           onClick={handleAddToCart}
           disabled={isOutOfStock}
-          className="inline-flex items-center gap-2 text-[11px] uppercase tracking-[0.22em] text-brand-primary hover:text-brand-oak transition-colors disabled:opacity-40"
+          className={
+            isChristmas
+              ? "inline-flex items-center gap-2 bg-brand-primary px-5 py-2.5 text-[10px] font-medium uppercase tracking-[0.22em] text-brand-cream transition-all duration-200 hover:bg-brand-oak active:scale-[0.98] disabled:opacity-40"
+              : "inline-flex items-center gap-2 text-[11px] uppercase tracking-[0.22em] text-brand-primary hover:text-brand-oak transition-colors disabled:opacity-40"
+          }
         >
           <ShoppingBag size={14} />
           {isOutOfStock ? "Sold Out" : "Add to Cart"}

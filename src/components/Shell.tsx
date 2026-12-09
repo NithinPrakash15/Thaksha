@@ -1,5 +1,5 @@
 import { Link } from "@tanstack/react-router";
-import { Search, ShoppingBag, UserRound, Shield, LogOut, Bell, Check, Package, Sparkles } from "lucide-react";
+import { Search, ShoppingBag, UserRound, Shield, LogOut, Bell, Check, Package, Sparkles, Menu, X } from "lucide-react";
 import { useEffect, useState } from "react";
 import { Toaster, toast } from "sonner";
 import { getCart, hydrateCustomerCart } from "@/lib/store";
@@ -24,16 +24,20 @@ import {
 import {
   ChristmasTopBanner,
   ChristmasSnowfallCanvas,
-  useIsChristmasSeason,
+  ChristmasFooterTop,
+  ChristmasMotionToggle,
 } from "./ChristmasCelebration";
+import { useChristmasMotion, useIsChristmasSeason } from "@/lib/christmas-theme";
 
 export function Shell({ children }: { children: React.ReactNode }) {
   const isLaunchDay = useIsLaunchDay();
   const isDiwali = useIsDiwaliSeason();
   const isChristmas = useIsChristmasSeason();
+  const { motionEnabled } = useChristmasMotion();
   const [count, setCount] = useState(0);
   const [showIntro, setShowIntro] = useState(false);
   const [user, setUser] = useState<SafeUser | null>(null);
+  const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
 
   // Notification Bell State
   const [notifications, setNotifications] = useState<NotificationItem[]>([]);
@@ -115,7 +119,11 @@ export function Shell({ children }: { children: React.ReactNode }) {
   };
 
   return (
-    <div className="min-h-screen bg-brand-cream text-brand-ink font-sans flex flex-col">
+    <div
+      className={`min-h-screen bg-brand-cream text-brand-ink font-sans flex flex-col ${
+        isChristmas ? `thaksha-christmas${motionEnabled ? "" : " thaksha-christmas-reduced-motion"}` : ""
+      }`}
+    >
       <Toaster richColors position="top-right" />
 
       {/* Ambient particles and click sparkles */}
@@ -305,40 +313,82 @@ export function Shell({ children }: { children: React.ReactNode }) {
             <ShoppingBag size={16} />
             <span className="font-semibold">{count}</span>
           </Link>
+
+          <button
+            type="button"
+            onClick={() => setMobileMenuOpen((v) => !v)}
+            aria-label={mobileMenuOpen ? "Close menu" : "Open menu"}
+            aria-expanded={mobileMenuOpen}
+            className="p-2 text-brand-primary hover:text-brand-oak transition-colors md:hidden"
+          >
+            {mobileMenuOpen ? <X size={20} /> : <Menu size={20} />}
+          </button>
         </div>
       </nav>
 
+      {mobileMenuOpen && (
+        <div className="border-b border-brand-primary/10 bg-brand-cream px-6 py-4 flex flex-col gap-3 text-[11px] font-medium uppercase tracking-[0.22em] text-brand-primary md:hidden">
+          <Link to="/shop" onClick={() => setMobileMenuOpen(false)} className="py-1.5 hover:text-brand-oak transition-colors">
+            Shop Catalog
+          </Link>
+          <Link to="/search" onClick={() => setMobileMenuOpen(false)} className="py-1.5 hover:text-brand-oak transition-colors">
+            Search
+          </Link>
+          <Link
+            to={user ? "/account" : "/login"}
+            onClick={() => setMobileMenuOpen(false)}
+            className="py-1.5 hover:text-brand-oak transition-colors"
+          >
+            {user ? "My Sanctuary" : "Patron Sign In"}
+          </Link>
+        </div>
+      )}
+
       <div className="flex-1">{children}</div>
 
-      <footer className="bg-brand-primary px-6 pb-12 pt-20 text-brand-cream md:px-10 mt-auto">
+      <footer
+        className={`bg-brand-primary px-6 pb-12 text-brand-cream md:px-10 mt-auto ${
+          isChristmas ? "pt-14 border-t border-[#D6B779]/35" : "pt-20"
+        }`}
+      >
+        <ChristmasFooterTop />
         <div className="mx-auto grid max-w-7xl gap-10 border-t border-brand-cream/10 pt-8 md:grid-cols-4">
           <div className="md:col-span-2">
             <div className="font-serif text-3xl uppercase tracking-wider">Thaksha</div>
-            <p className="mt-4 max-w-sm text-sm leading-relaxed text-brand-cream/60">
+            <p className="mt-4 max-w-sm text-sm leading-relaxed text-brand-cream/65">
               Artisanal grooming tools hand-carved from seasoned neem wood and cured with cold-pressed botanical oils.
             </p>
+            {isChristmas && (
+              <div className="mt-5">
+                <ChristmasMotionToggle />
+              </div>
+            )}
           </div>
-          <div className="space-y-3 text-sm text-brand-cream/70">
-            <p className="text-[10px] uppercase tracking-[0.25em] text-brand-sage">Store</p>
-            <Link to="/shop" className="block hover:text-brand-oak">
+          <div className="space-y-3 text-sm text-brand-cream/75">
+            <p className={`text-[10px] uppercase tracking-[0.25em] ${isChristmas ? "text-[#D6B779]" : "text-brand-sage"}`}>
+              Store
+            </p>
+            <Link to="/shop" className={`block transition-colors ${isChristmas ? "hover:text-[#D6B779]" : "hover:text-brand-oak"}`}>
               All Products
             </Link>
-            <Link to="/checkout" className="block hover:text-brand-oak">
+            <Link to="/checkout" className={`block transition-colors ${isChristmas ? "hover:text-[#D6B779]" : "hover:text-brand-oak"}`}>
               Checkout
             </Link>
-            <Link to="/account" className="block hover:text-brand-oak">
+            <Link to="/account" className={`block transition-colors ${isChristmas ? "hover:text-[#D6B779]" : "hover:text-brand-oak"}`}>
               Order History & Tracking
             </Link>
           </div>
-          <div className="space-y-3 text-sm text-brand-cream/70">
-            <p className="text-[10px] uppercase tracking-[0.25em] text-brand-sage">Ritual & Care</p>
-            <a href="/#craft" className="block hover:text-brand-oak">
+          <div className="space-y-3 text-sm text-brand-cream/75">
+            <p className={`text-[10px] uppercase tracking-[0.25em] ${isChristmas ? "text-[#D6B779]" : "text-brand-sage"}`}>
+              Ritual & Care
+            </p>
+            <a href="/#craft" className={`block transition-colors ${isChristmas ? "hover:text-[#D6B779]" : "hover:text-brand-oak"}`}>
               The Craft of Neem
             </a>
-            <Link to="/login" className="block hover:text-brand-oak">
+            <Link to="/login" className={`block transition-colors ${isChristmas ? "hover:text-[#D6B779]" : "hover:text-brand-oak"}`}>
               Patron Sign In
             </Link>
-            <span className="block text-brand-cream/40 text-xs pt-2">© {new Date().getFullYear()} Thaksha Rituals</span>
+            <span className="block text-brand-cream/45 text-xs pt-2">© {new Date().getFullYear()} Thaksha Rituals</span>
           </div>
         </div>
       </footer>

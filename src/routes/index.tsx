@@ -16,13 +16,13 @@ import {
 } from "@/components/LaunchCelebration";
 import { DiyaIcon, useIsDiwaliSeason } from "@/components/DiwaliCelebration";
 import {
-  ChristmasHeroAura,
-  ChristmasHeroFrameOverlay,
-  ChristmasNorthStar,
-  ChristmasSectionDivider,
+  ChristmasHero,
+  ChristmasGarlandDivider,
+  ChristmasCollections,
+  ChristmasPromotionalBanner,
   ChristmasCardFlourishes,
-  useIsChristmasSeason,
 } from "@/components/ChristmasCelebration";
+import { useIsChristmasSeason } from "@/lib/christmas-theme";
 
 export const Route = createFileRoute("/")({
   loader: async () => {
@@ -70,15 +70,24 @@ export const Route = createFileRoute("/")({
 
 function Index() {
   const { products } = Route.useLoaderData();
+  const isChristmas = useIsChristmasSeason();
 
   return (
     <Shell>
       <div className="min-h-screen bg-brand-cream text-brand-ink font-sans">
         <main>
-          <Hero products={products} />
+          {isChristmas ? <ChristmasHero /> : <Hero products={products} />}
           <Marquee />
           <TrustIndicators />
-          <ProductList products={products} />
+          {isChristmas ? (
+            <>
+              <ChristmasGarlandDivider label="Curated Christmas Editions" />
+              <ChristmasCollections products={products} />
+              <ChristmasPromotionalBanner />
+            </>
+          ) : (
+            <ProductList products={products} />
+          )}
           <Story />
           <Testimonial />
           <Newsletter />
@@ -109,7 +118,6 @@ function Hero({ products }: { products: DbProductSummary[] }) {
   const [idx, setIdx] = useState(0);
   const isLaunchDay = useIsLaunchDay();
   const isDiwali = useIsDiwaliSeason();
-  const isChristmas = useIsChristmasSeason();
 
   useEffect(() => {
     if (slides.length <= 1) return;
@@ -163,17 +171,11 @@ function Hero({ products }: { products: DbProductSummary[] }) {
       id="top"
       className="relative mx-auto grid max-w-7xl grid-cols-1 items-center gap-12 px-6 pb-20 pt-12 md:px-10 lg:grid-cols-12 overflow-hidden"
     >
-      {/* Ambient Starlight Golden Aura (Seasonal / Launch Only) */}
-      <ChristmasHeroAura />
+      {/* Ambient Starlight Golden Aura (Launch Day Only) */}
       <LaunchAmbientDust />
 
       <div className="order-2 lg:order-1 lg:col-span-5 relative z-10">
-        {isChristmas ? (
-          <div className="mb-3 inline-flex items-center gap-2 text-[10px] font-semibold uppercase tracking-[0.28em] text-[#8B5E34]">
-            <ChristmasNorthStar className="w-3 h-3 text-[#C59B63]" />
-            <span>Winter Solstice &amp; Christmas Edit</span>
-          </div>
-        ) : isDiwali ? (
+        {isDiwali ? (
           <div className="mb-4 inline-flex items-center gap-2 bg-[#F59E0B]/15 border border-[#F59E0B]/40 px-3.5 py-1.5 rounded-full text-[10px] font-semibold uppercase tracking-[0.28em] text-[#92400E] shadow-sm">
             <DiyaIcon className="w-3.5 h-3.5" />
             <span>Shubh Deepavali • Pure Neem Rituals</span>
@@ -231,8 +233,8 @@ function Hero({ products }: { products: DbProductSummary[] }) {
       <div className="order-1 lg:order-2 lg:col-span-7 relative z-10">
         <div
           className={`relative aspect-[4/5] w-full overflow-hidden shadow-xl bg-brand-sage-soft/20 transition-all ${
-            isChristmas || isLaunchDay
-              ? "border border-[#C59B63]/55 ring-1 ring-[#C59B63]/25 shadow-[0_0_50px_rgba(197,155,99,0.18)]"
+            isLaunchDay
+              ? "border border-[#C59B63]/60 ring-1 ring-[#C59B63]/30 shadow-[0_0_50px_rgba(197,155,99,0.18)]"
               : "border border-brand-primary/10"
           }`}
         >
@@ -241,25 +243,16 @@ function Hero({ products }: { products: DbProductSummary[] }) {
             alt={product.name}
             className="h-full w-full object-cover transition-all duration-700"
           />
-          <ChristmasHeroFrameOverlay />
-          <div
-            className={`absolute bottom-6 right-6 bg-brand-cream/95 p-5 shadow-xl md:bottom-8 md:right-8 md:p-6 backdrop-blur-sm z-20 ${
-              isChristmas ? "border border-[#C59B63]/45" : "border border-brand-primary/10"
-            }`}
-          >
+          <div className="absolute bottom-6 right-6 border border-brand-primary/10 bg-brand-cream/95 p-5 shadow-xl md:bottom-8 md:right-8 md:p-6 backdrop-blur-sm">
             <p className="mb-1 text-[10px] uppercase tracking-[0.22em] text-brand-sage font-medium">
-              {isChristmas ? "Holiday Gift Edit" : "Heirloom Creation"}
+              Heirloom Creation
             </p>
             <p className="font-serif text-xl italic text-brand-primary">
               {product.name}
             </p>
           </div>
 
-          <div
-            className={`absolute left-6 top-6 flex size-24 items-center justify-center rounded-full bg-brand-cream/90 text-center md:size-28 shadow-sm z-20 ${
-              isChristmas ? "border border-[#C59B63]/50" : "border border-brand-primary/10"
-            }`}
-          >
+          <div className="absolute left-6 top-6 flex size-24 items-center justify-center rounded-full border border-brand-primary/10 bg-brand-cream/90 text-center md:size-28 shadow-sm">
             <div>
               <p className="font-serif text-lg italic leading-none text-brand-primary">100%</p>
               <p className="mt-1 text-[9px] uppercase tracking-[0.2em] text-brand-sage">
@@ -279,11 +272,11 @@ function Marquee() {
   const isLaunchDay = useIsLaunchDay();
   const items = isChristmas
     ? [
-        "Yuletide Edition • Until Dec 25",
-        "Complimentary Keepsake Gift Wrap",
+        "Christmas Edit · Until Dec 25",
         "100% Solid Mature Neem",
         "Hand-Sculpted in Kerala",
-        "Artisanal Heirloom Gifting",
+        "Free Express Shipping Above ₹4,999",
+        "Cold-Pressed Botanical Oil Finish",
         "Lifetime Form Guarantee",
       ]
     : isDiwali
@@ -361,8 +354,7 @@ function TrustIndicators() {
 function ProductList({ products }: { products: DbProductSummary[] }) {
   return (
     <section id="product" className="mx-auto max-w-7xl px-6 py-16 md:px-10 md:py-24">
-      <ChristmasSectionDivider label="The Winter Gift Edit" />
-      <header className="mb-14 mt-6 flex flex-col md:flex-row md:items-end justify-between gap-6">
+      <header className="mb-14 flex flex-col md:flex-row md:items-end justify-between gap-6">
         <div>
           <span className="mb-3 block text-[11px] uppercase tracking-[0.3em] text-brand-sage font-medium">
             Live Collection
@@ -390,7 +382,7 @@ function ProductList({ products }: { products: DbProductSummary[] }) {
 
 function Story() {
   return (
-    <section className="bg-brand-cream/60 border-y border-brand-primary/10 px-6 py-20 md:px-10">
+    <section id="craft" className="bg-brand-cream/60 border-y border-brand-primary/10 px-6 py-20 md:px-10">
       <div className="mx-auto max-w-4xl text-center space-y-6">
         <span className="text-[11px] font-semibold uppercase tracking-[0.3em] text-brand-sage">
           The Craft of Neem
@@ -412,7 +404,7 @@ function Testimonial() {
     <section className="mx-auto max-w-7xl px-6 py-20 md:px-10">
       <div
         className={`relative p-10 md:p-16 bg-brand-cream/40 text-center max-w-3xl mx-auto ${
-          isChristmas ? "border border-[#C59B63]/40" : "border border-brand-primary/10"
+          isChristmas ? "border border-[#D6B779]/55 shadow-sm" : "border border-brand-primary/10"
         }`}
       >
         <ChristmasCardFlourishes />
